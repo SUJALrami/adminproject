@@ -1,0 +1,32 @@
+{% extends "./layouts/base_auth.html" %}
+{% load static %}
+{% block content %}
+<div class="d-flex flex-column flex-column-fluid">
+    <!--begin::Toolbar-->
+    <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+        <!--begin::Toolbar container-->
+        <div id="kt_app_toolbar_container" class="app-container container-xxl d-flex flex-stack">
+            <!--begin::Page title-->
+            {% include "./layouts/partials/breadcrumb.html" %}
+        </div>
+        <!--end::Toolbar container-->
+        
+    </div>
+    <!--end::Toolbar-->
+    <!--begin::Alert-->
+    <div class="alert alert-primary d-flex align-items-center p-5">
+        <!--begin::Icon-->
+        <i class="ki-duotone ki-shield-tick fs-2hx text-success me-4"><span class="path1"></span><span class="path2"></span></i>
+        <!--end::Icon-->
+        
+        <!--begin::Wrapper-->
+        <div class="d-flex flex-column">
+            <!--begin::Content-->
+            <span>Welcome to Dashboard</span>
+            <!--end::Content-->
+        </div>
+        <!--end::Wrapper-->
+    </div>
+    <!--end::Alert-->
+</div>
+{% endblock %}

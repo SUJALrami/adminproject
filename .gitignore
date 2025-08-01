@@ -1,0 +1,37 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyd
+*.so
+
+# Environments
+.env
+venv/
+env/
+
+# Django-specific files
+*.log
+*.pot
+local_settings.py
+db.sqlite3
+media/  # If you store user-uploaded media files locally
+static/ # If you collect static files into a dedicated directory for deployment
+
+# IDE-specific files
+.idea/  # PyCharm
+.vscode/ # VS Code
+*.sublime-project
+*.sublime-workspace
+
+# Testing and coverage
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Other temporary files
+*.swp
+*~
