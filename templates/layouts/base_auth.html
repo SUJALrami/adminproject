@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>{% block title %}Admin Dashboard{% endblock %}</title>
+		<title>{% block title %}{% endblock %}</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		
@@ -14,7 +14,6 @@
 		<link href="{% static 'assets/css/style.bundle.css' %}" rel="stylesheet"  type="text/css" />
 		<!--end::Global Stylesheets Bundle-->
 		<!-- jQuery -->
-		
 		<script>// Frame-busting to prevent site from being loaded within a frame without permission (click-jacking) if (window.top != window.self) { window.top.location.replace(window.self.location.href); }</script>
 	</head>
 	<body id="kt_app_body" data-kt-app-layout="dark-sidebar" data-kt-app-header-fixed="true" data-kt-app-sidebar-enabled="true" data-kt-app-sidebar-fixed="true" data-kt-app-sidebar-hoverable="true" data-kt-app-sidebar-push-header="true" data-kt-app-sidebar-push-toolbar="true" data-kt-app-sidebar-push-footer="true" data-kt-app-toolbar-enabled="true" class="app-default">
@@ -86,6 +85,22 @@
 		<script src="{% static 'assets/plugins/global/plugins.bundle.js' %}"></script>
 		<script src="{% static 'assets/js/scripts.bundle.js' %}"></script>
 		<script src="{% static 'assets/plugins/custom/datatables/datatables.bundle.js' %}"></script>
+		<script src="{% static 'assets/customm/cookie.js' %}"></script>
 		{% block js %} {% endblock %}
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+				{% for message in messages %}
+					Swal.fire({
+						text: "{{ message }}",
+						icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% endif %}",
+						buttonsStyling: false,
+						confirmButtonText: "Ok, got it!",
+						customClass: {
+							confirmButton: "btn btn-primary"
+						}
+					});
+				{% endfor %}
+			});
+		</script>
 	</body>
 </html>
