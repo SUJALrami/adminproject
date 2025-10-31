@@ -1,6 +1,5 @@
 from django.db import models
-
-
+    
 class CustomerModel(models.Model):
     GENDER_CHOICES = [
         ("m", "Male"),
@@ -15,7 +14,7 @@ class CustomerModel(models.Model):
     name = models.CharField(max_length=100)
     photo = models.ImageField(upload_to="photos/", blank=True, null=True)
     email = models.EmailField(unique=True)
-    
+
     gender = models.CharField(max_length=10, choices=GENDER_CHOICES, default="m")
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="inactive")
 

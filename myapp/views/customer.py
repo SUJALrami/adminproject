@@ -21,7 +21,6 @@ class CustomerViewSet(viewsets.ModelViewSet):
     pagination_class = DatatablesPageNumberPagination
     filter_backends = (DatatablesFilterBackend,)
 
-
 @csrf_protect
 def bulk_delete_customers(request):
     if request.method == "POST":
@@ -31,27 +30,24 @@ def bulk_delete_customers(request):
         return JsonResponse({"success": True})
     return JsonResponse({"success": False}, status=400)
 
-
 def check_email(request):
     email = request.GET.get("email")
     customer_id = request.GET.get("id")
 
     qs = CustomerModel.objects.filter(email=email)
+    
     if customer_id:  # ignore current customer on update
         qs = qs.exclude(id=customer_id)
-
+        
     exists = qs.exists()
-
+    
     return JsonResponse({"valid": not exists})
-
 
 def create(request):
     try:
         if request.method == "POST":
-            print("POST DATA:", request.POST)
-
             form = CustomerForm(request.POST)
-
+            
             if form.is_valid():
                 try:
                     # form.save()  # attempt DB save
@@ -68,7 +64,6 @@ def create(request):
         form = CustomerForm()
         form.add_error(None, f"Unexpected error: {e}")
     return render(request, "customers/form.html", {"form": form})
-
 
 def update(request, id):
     customer = get_object_or_404(CustomerModel, pk=id)
@@ -87,20 +82,17 @@ def update(request, id):
         form = CustomerForm(instance=customer)
     return render(request, "customers/form.html", {"form": form, "customer": customer})
 
-
 def delete_customer(request, id):
     customer = get_object_or_404(CustomerModel, pk=id)
     if request.method == "POST":
         customer.delete()
         messages.success(request, "Customer deleted successfully!")
-        return redirect("customer")  # Go back to list page
+        return redirect("customer")
     return redirect("customer")
-
 
 @login_required
 def dashboard_view(request):
     return render(request, "dashboard.html")
-
 
 @login_required
 def customer_view(request):

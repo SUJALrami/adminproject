@@ -55,9 +55,9 @@ LOGGING = {
 SECRET_KEY = "django-insecure-l(*&#a7i-1#dk#fqulb8zrogxtn#ndvhks+^g2s6=cnur&(o_0"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["31.97.231.178"]
 
 
 # Application definition
@@ -72,6 +72,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework_datatables",
+    "django_components",
     # "clear_cache",
 ]
 
@@ -113,7 +114,7 @@ DATABASES = {
         "ENGINE": "django.db.backends.mysql",
         "NAME": "mydjangodb",
         "USER": "root",  # MySQL username
-        "PASSWORD": "Suj@l552004",  # MySQL password
+        "PASSWORD": "200455Suj@lR@mi",  # MySQL password
         "HOST": "127.0.0.1",  # Database host (use '127.0.0.1' if needed)
         "PORT": "3306",
     }
@@ -157,7 +158,7 @@ STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
 STATIC_URL = "static/"
-
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

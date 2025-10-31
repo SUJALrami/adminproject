@@ -14,10 +14,23 @@ from .views.customer import (
 from .views.admin import (
     RegisterView,
 )
+# ✨ 1. IMPORT THE NEW CATEGORY VIEWS
+from .views.category import (
+    CategoryViewSet,
+    category_list,
+    create_category,
+    update_category,
+    delete_category,
+    delete_subcategory,
+    bulk_delete_categories,
+    bulk_delete_subcategories,
+    check_category_name,
+)
 from .forms.auth import CustomAuthenticationForm
 
 router = routers.DefaultRouter()
 router.register(r"customers", CustomerViewSet)
+router.register(r"categories", CategoryViewSet)
 
 
 urlpatterns = [
@@ -39,5 +52,17 @@ urlpatterns = [
     path("customers/<int:id>/delete/", delete_customer, name="delete_customer"),
     path("customers/check-email/", check_email, name="check_email"),
     path("customers/bulk-delete/", bulk_delete_customers, name="bulk_delete_customers"),
+
+    #category
+    path("categories/", category_list, name="category_list"),
+    path("categories/create/", create_category, name="add_category"),
+    path("categories/<int:id>/update/", update_category, name="update_category"),
+    path("categories/<int:id>/delete/", delete_category, name="delete_category"),
+    path("categories/subcategory/<int:id>/delete/", delete_subcategory, name="delete_subcategory"),
+    path("categories/subcategories/bulk-delete/", bulk_delete_subcategories, name="bulk_delete_subcategories"),
+    path("categories/bulk-delete/", bulk_delete_categories, name="bulk_delete_categories"),
+    path("categories/check-name/", check_category_name, name="check_category_name"), 
+
+
     path("logout/", auth_views.LogoutView.as_view(next_page="login"), name="logout"),
 ]
